@@ -1,0 +1,6 @@
+const C=require('../calcoli.js');const fs=require('fs');const A=eval(fs.readFileSync(__dirname+'/../alimenti.js','utf8')+';ALIMENTI');
+const f=t=>C.analizza(t,A,{},{}).map(p=>`${p.g}${p.circa?'~':''} ${p.nome} → ${p.a?p.a.n:'??'}`).join(' | ');
+for(const t of ['80 pasta, 60 tonno, 10 olio','80 g di pasta, 60g tonno sott\'olio e 10 olio','pasta 80 tonno 60 mela 1','80 pasta 60 tonno','2 mele, un cucchiaio di olio','1,5 kg patate','pasta, tonno','30 g d\'avena e 200 latte','2 cucchiai di burro d\'arachidi','una banana','100 g riso integrale','pane 50 g','150 petto di tacchino','200 funghi','ciliegie 100','100 fagioli','80 pasta con 60 tonno','pasta col tonno','50 grammi di grissini','30 yogurt 0%','2 fette biscottate','120 petto di pollo, 10 olio, 30 parmigiano','200 latte, 2 uova, 100 pesce','un cucchiaio di olio','100 yogurt greco e 20 noci','125 mozzarella di bufala','2 biscotti','60 pasta al tonno.'])console.log(t,'\n   ',f(t));
+for(const q of ['pas','fagio','pom','tac','arance','mel'])console.log(q,C.cercaAlimenti(q,A).slice(0,4).map(a=>a.n));
+console.log(C.eanValido('8076809513753'),C.eanValido('8076809513754'),C.eanValido('96385074'));
+console.log(C.somma([{g:80,k:341,p:13.5,c:0,l:0},{g:60,k:192,p:25.2,c:0,l:0}]),C.spostaGiorno('2026-03-29',1),C.spostaGiorno('2027-01-01',-1),C.numero('1,5'),C.numero('a'),C.numero(''));

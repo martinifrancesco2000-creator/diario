@@ -1,0 +1,80 @@
+:root{color-scheme:dark;--nero:#000;--s1:#141414;--s2:#212121;--s3:#333;--riga:#2a2a2a;--testo:#f5f5f5;--grigio:#a3a3a3;--basso:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--nero);color:var(--testo);font:17px/1.35 -apple-system,system-ui,"Helvetica Neue",sans-serif;-webkit-text-size-adjust:100%}
+body{overscroll-behavior:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;text-align:left}
+button:active{opacity:.6}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:17px;font-weight:600;color:var(--grigio);margin:28px 0 10px}
+p{margin:0 0 12px}
+.gr{color:var(--grigio)}.pic{font-size:15px}
+.num{font-variant-numeric:tabular-nums}
+main{min-height:100%;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(var(--basso) + 172px)}
+main.corta{padding-bottom:calc(var(--basso) + 172px)}
+#barra{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--nero);border-top:1px solid var(--riga);display:flex;padding-bottom:var(--basso)}
+#barra button{flex:1;height:60px;text-align:center;color:var(--grigio);font-weight:600}
+#barra button[aria-current]{color:#fff;box-shadow:inset 0 2px #fff}
+.piede{position:fixed;z-index:4;left:0;right:0;bottom:calc(var(--basso) + 61px);padding:20px 16px 12px;background:linear-gradient(transparent,#000 35%)}
+.btn{display:block;width:100%;min-height:56px;border-radius:16px;padding:12px 18px;text-align:center;font-weight:600;background:var(--s2)}
+.btn.pr{background:#fff;color:#000}
+.btn.ghost{background:none;color:var(--grigio)}
+.due{display:flex;gap:10px}.due>*{flex:1;min-width:0}
+.giorno{display:flex;align-items:center;margin:0 -8px 12px}
+.giorno button{width:52px;height:52px;text-align:center;font-size:26px;color:var(--grigio)}
+.giorno button:disabled{opacity:.25}
+.giorno .d{flex:1;text-align:center;font-weight:600;font-size:19px;width:auto}
+.saldo{padding:20px 0 26px;text-align:center}
+.saldo .n{font-size:76px;line-height:1;font-weight:700;letter-spacing:-.04em}
+.saldo .u{font-size:17px;color:var(--grigio);margin-top:8px}
+.riq{background:var(--s1);border-radius:18px;padding:14px 16px;min-height:88px;display:block;width:100%}
+.riq .v{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.riq .e{color:var(--grigio);font-size:15px}
+.macro{display:flex;margin-top:10px;background:var(--s1);border-radius:18px;padding:14px 4px}
+.macro div{flex:1;text-align:center;font-size:15px;color:var(--grigio)}
+.macro b{display:block;font-size:19px;color:var(--testo)}
+.lista{background:var(--s1);border-radius:18px;overflow:hidden}
+.riga{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:11px 16px;border-bottom:1px solid var(--riga)}
+.lista>.riga:last-child{border-bottom:0}
+.riga .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.riga .t small{display:block;color:var(--grigio);font-size:15px}
+.riga .k{white-space:nowrap;font-weight:600}
+.vuoto{color:var(--grigio);text-align:center;padding:28px 20px;background:var(--s1);border-radius:18px}
+.seg{display:flex;background:var(--s1);border-radius:14px;padding:4px;margin:14px 0 16px}
+.seg button{flex:1;min-height:46px;text-align:center;border-radius:11px;color:var(--grigio);font-weight:600;font-size:16px}
+.seg button[aria-pressed=true]{background:var(--s3);color:#fff}
+.foglio{position:fixed;left:0;right:0;top:var(--alto,0px);height:var(--h,100%);z-index:10;background:var(--nero);display:flex;flex-direction:column}
+.testa{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 6px) 8px 6px;border-bottom:1px solid var(--riga)}
+.testa h1{flex:1;font-size:19px;text-align:center}
+.testa button{min-width:84px;height:48px;padding:0 8px;color:var(--grigio)}
+.testa i{width:84px}
+.corpo{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 24px;overscroll-behavior:contain}
+.fondo{border-top:1px solid var(--riga);padding:10px 16px calc(var(--basso) + 10px);background:var(--nero)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.tot b{font-size:28px;letter-spacing:-.02em}
+input{width:100%;min-height:54px;background:var(--s2);border:1px solid transparent;border-radius:14px;padding:12px 14px;font-size:17px;-webkit-appearance:none;appearance:none}
+input:focus{border-color:#8a8a8a;outline:0}
+input::placeholder{color:#8c8c8c}
+input.manca{border-color:#fff}
+.cerca{display:flex;gap:10px;margin:14px 0 10px}
+.cerca .btn{width:auto;flex:none;padding:12px 16px}
+.voce{display:flex;align-items:center;gap:8px;padding:10px 4px 10px 16px;border-bottom:1px solid var(--riga)}
+.voce:last-child{border-bottom:0}
+.voce .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.voce .t small{display:block;color:var(--grigio);font-size:15px}
+.voce .q{display:flex;align-items:center;gap:5px;color:var(--grigio)}
+.voce input{width:76px;min-height:48px;padding:8px 10px;text-align:right}
+.voce .x{width:44px;height:48px;text-align:center;font-size:22px;color:var(--grigio)}
+label{display:block;margin-bottom:14px}label span{display:block;margin-bottom:6px;color:var(--grigio);font-size:15px}
+.camera{position:relative;background:#111;border-radius:18px;overflow:hidden;height:44vh;margin-bottom:14px}
+.camera video{width:100%;height:100%;object-fit:cover;display:block}
+.camera::after{content:"";position:absolute;left:10%;right:10%;top:30%;bottom:30%;border:2px solid #fff;border-radius:14px}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;height:100%}
+#avviso{position:fixed;z-index:20;left:16px;right:16px;bottom:calc(var(--basso) + 150px);display:none;align-items:center;gap:12px;background:#f5f5f5;color:#000;border-radius:16px;padding:8px 8px 8px 16px;min-height:56px;font-weight:500}
+#avviso.on{display:flex}#avviso span{flex:1}
+#avviso button{min-height:44px;padding:0 16px;font-weight:700;background:#000;color:#fff;border-radius:11px}
+[hidden]{display:none!important}
+.tastiera .fondo{padding-bottom:10px}
+.tastiera .fondo .due,.tastiera .fondo .ghost{display:none}
+.tastiera .fondo .tot{margin-bottom:0}
